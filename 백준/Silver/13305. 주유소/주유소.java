@@ -14,19 +14,22 @@ public class Main {
             distance[i] = Long.parseLong(st.nextToken());
         }
 
-        st = new StringTokenizer(br.readLine());
+        st = new StringTokenizer(br.readLine()); // 주유소 가격
 
         long minPrice = Long.MAX_VALUE;
-        int totalCost = 0;
+        long totalCost = 0L;
 
-        // 주유소 가격을 입력받으면서 비용 계산
-        for (int i = 0; i < N - 1; i++) {
-            long price = Long.parseLong(st.nextToken());
+        for (int i = 0; i < N; i++) {
+            long curr = Long.parseLong(st.nextToken());
 
-            // 최소 가격 갱신
-            minPrice = Math.min(minPrice, price);
+            // 마지막 도시는 목적지이므로 비용 계산 제외
+            if (i == N - 1) {
+                break;
+            }
 
-            // 이동 비용 누적
+            // 지금까지 방문한 주유소 최소 가격 갱신
+            minPrice = Math.min(minPrice, curr);
+
             totalCost += minPrice * distance[i];
         }
 
